@@ -1,0 +1,32 @@
+﻿using CiudadesLibrary.Modelos;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CiudadesLibrary.Dao
+{
+    public class CiudadDao
+    {
+        private Ciudad[] Listado = new Ciudad[10];
+        private int pos = 0;
+
+        public void AgregarCiudad (Ciudad ciudad)
+        {
+            try
+            {
+                Listado[pos] = ciudad;
+                pos++;
+            }catch(IndexOutOfRangeException)
+            {
+                Console.WriteLine("No se puede agregar mas de 10 elementos");
+            }
+        }
+
+        public Ciudad[] MostrarCiudad()
+        {
+            return Listado;
+        }
+    }
+}
